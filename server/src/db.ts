@@ -1,4 +1,7 @@
 import Database from 'better-sqlite3';
+
+// Add the explicit type annotation ": Database.Database" right here:
+
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import path from 'path';
@@ -13,7 +16,7 @@ if (!fs.existsSync(dbDir)) {
   fs.mkdirSync(dbDir, { recursive: true });
 }
 
-export const db = new Database(dbPath);
+export const db: Database.Database = new Database('database.db');
 
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
